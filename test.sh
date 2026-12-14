@@ -1,11 +1,30 @@
 #!/bin/bash
-# Проверяем, что 2 + 2 = 4
-result=$(python3 -c "from math_logic import add; print(add(2, 2))")
+# Проверяем, что add() действительно складывает числа
+check() {
+  local a="$1"
+  local b="$2"
+  local expected="$3"
+  local result
+  result=$(python3 -c "from math_logic import add; print(add($a, $b))")
 
-if [ "$result" -eq 4 ]; then
-  echo "Test Passed!"
-  exit 0
-else
-  echo "Test Failed! Expected 4, got $result"
-  exit 1
-fi
+  if [ "$result" -ne "$expected" ]; then
+    echo "Test Failed! add($a, $b): expected $expected, got $result"
+    exit 1
+  fi
+}
+
+# Положительные числа
+check 2 2 4
+check 10 5 15
+
+# Отрицательные числа
+check -3 -4 -7
+check -5 2 -3
+
+# Ноль
+check 0 0 0
+check 0 7 7
+check 7 0 7
+
+echo "Test Passed!"
+exit 0
