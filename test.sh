@@ -80,5 +80,22 @@ check_mul 0 5 0
 check_mul 7 0 0
 check_mul 0 0 0
 
+# Проверяем, что power() действительно возводит число в степень
+check_pow() {
+  local a="$1"
+  local b="$2"
+  local expected="$3"
+  local result
+  result=$(python3 -c "from math_logic import power; print(power($a, $b))")
+
+  if [ "$result" -ne "$expected" ]; then
+    echo "Test Failed! power($a, $b): expected $expected, got $result"
+    exit 1
+  fi
+}
+
+check_pow 2 3 8
+check_pow 5 0 1
+
 echo "Test Passed!"
 exit 0
