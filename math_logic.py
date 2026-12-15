@@ -1,3 +1,6 @@
+"""Simple arithmetic helpers."""
+
+
 def add(a, b):
     return a + b
 
