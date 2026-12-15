@@ -53,5 +53,32 @@ check_sub 0 0 0
 check_sub 0 5 -5
 check_sub 7 0 7
 
+# Проверяем, что multiply() действительно умножает числа
+check_mul() {
+  local a="$1"
+  local b="$2"
+  local expected="$3"
+  local result
+  result=$(python3 -c "from math_logic import multiply; print(multiply($a, $b))")
+
+  if [ "$result" -ne "$expected" ]; then
+    echo "Test Failed! multiply($a, $b): expected $expected, got $result"
+    exit 1
+  fi
+}
+
+# Положительные числа
+check_mul 2 3 6
+check_mul 10 5 50
+
+# Отрицательные числа
+check_mul -3 4 -12
+check_mul -3 -4 12
+
+# Ноль
+check_mul 0 5 0
+check_mul 7 0 0
+check_mul 0 0 0
+
 echo "Test Passed!"
 exit 0
