@@ -6,3 +6,7 @@ def subtract(a, b):
     # Owner decision in #56: plain arithmetic, no clamping,
     # so subtract(0, 5) == -5.
     return a - b
+
+
+def multiply(a, b):
+    return a * b
