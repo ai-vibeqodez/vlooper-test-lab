@@ -48,7 +48,7 @@ check_sub 10 5 5
 check_sub 2 5 -3
 check_sub -3 -4 1
 
-# Ноль и отрицательный результат (без clamping)
+# Ноль и отрицательный результат (по решению владельца: без clamping)
 check_sub 0 0 0
 check_sub 0 5 -5
 check_sub 7 0 7
