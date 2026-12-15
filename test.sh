@@ -97,5 +97,29 @@ check_pow() {
 check_pow 2 3 8
 check_pow 5 0 1
 
+# Проверяем, что square() действительно возвращает квадрат числа
+check_sq() {
+  local n="$1"
+  local expected="$2"
+  local result
+  result=$(python3 -c "from math_logic import square; print(square($n))")
+
+  if [ "$result" -ne "$expected" ]; then
+    echo "Test Failed! square($n): expected $expected, got $result"
+    exit 1
+  fi
+}
+
+# Положительные числа
+check_sq 3 9
+check_sq 10 100
+
+# Отрицательные числа
+check_sq -4 16
+check_sq -1 1
+
+# Ноль
+check_sq 0 0
+
 echo "Test Passed!"
 exit 0

@@ -17,3 +17,7 @@ def multiply(a, b):
 
 def power(a, b):
     return a ** b
+
+
+def square(n):
+    return n * n
