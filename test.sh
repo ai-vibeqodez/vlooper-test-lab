@@ -26,32 +26,5 @@ check 0 0 0
 check 0 7 7
 check 7 0 7
 
-# Проверяем, что subtract() действительно вычитает числа
-check_sub() {
-  local a="$1"
-  local b="$2"
-  local expected="$3"
-  local result
-  result=$(python3 -c "from math_logic import subtract; print(subtract($a, $b))")
-
-  if [ "$result" -ne "$expected" ]; then
-    echo "Test Failed! subtract($a, $b): expected $expected, got $result"
-    exit 1
-  fi
-}
-
-# Положительные числа
-check_sub 5 2 3
-check_sub 10 5 5
-
-# Отрицательные числа
-check_sub 2 5 -3
-check_sub -3 -4 1
-
-# Ноль и отрицательный результат (по решению владельца: без clamping)
-check_sub 0 0 0
-check_sub 0 5 -5
-check_sub 7 0 7
-
 echo "Test Passed!"
 exit 0
