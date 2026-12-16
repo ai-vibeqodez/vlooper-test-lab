@@ -106,6 +106,15 @@ check_cube() {
 
   if [ "$result" -ne "$expected" ]; then
     echo "Test Failed! cube($n): expected $expected, got $result"
+# Проверяем, что square() действительно возвращает квадрат числа
+check_sq() {
+  local n="$1"
+  local expected="$2"
+  local result
+  result=$(python3 -c "from math_logic import square; print(square($n))")
+
+  if [ "$result" -ne "$expected" ]; then
+    echo "Test Failed! square($n): expected $expected, got $result"
     exit 1
   fi
 }
@@ -120,6 +129,15 @@ check_cube -3 -27
 
 # Ноль
 check_cube 0 0
+check_sq 3 9
+check_sq 10 100
+
+# Отрицательные числа
+check_sq -4 16
+check_sq -1 1
+
+# Ноль
+check_sq 0 0
 
 echo "Test Passed!"
 exit 0

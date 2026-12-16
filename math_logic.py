@@ -21,3 +21,7 @@ def power(a, b):
 
 def cube(n):
     return n * n * n
+
+def square(n):
+    return n * n
+
